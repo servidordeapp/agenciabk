@@ -1,0 +1,11 @@
+{
+  "projectId": "907ef8c2-7749-4404-91ac-d1fcf2b60546",
+  "shape": "package",
+  "pkg": "agenciabk",
+  "globalName": "AgenciaBK",
+  "buildCmd": "npm --prefix ds-build run build",
+  "cssEntry": "src/tokens.css",
+  "tokensGlob": "src/tokens.css",
+  "docsDir": "../.design-sync/docs",
+  "readmeHeader": ".design-sync/conventions.md"
+}

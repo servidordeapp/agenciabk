@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+/* AgenciaBK design tokens — extracted from index.html */
+:root {
+  /* Brand */
+  --abk-accent: #C8F04A;
+  --abk-accent-hover: #E4FF8A;
+  --abk-accent-ink: #0B0C0E;
+
+  /* Surfaces (dark theme) */
+  --abk-bg: #0B0C0E;
+  --abk-bg-alt: #0E0F12;
+  --abk-surface: #131417;
+  --abk-surface-2: #16181C;
+
+  /* Text */
+  --abk-text: #F2F3F0;
+  --abk-text-muted: #9CA0A8;
+  --abk-text-subtle: #C9CCD2;
+  --abk-danger: #FF6B5E;
+
+  /* Borders */
+  --abk-border: rgba(255, 255, 255, 0.08);
+  --abk-border-strong: rgba(255, 255, 255, 0.1);
+  --abk-accent-border: rgba(200, 240, 74, 0.35);
+  --abk-accent-border-soft: rgba(200, 240, 74, 0.25);
+  --abk-accent-border-strong: rgba(200, 240, 74, 0.45);
+
+  /* Radii */
+  --abk-radius-sm: 12px;
+  --abk-radius-md: 16px;
+  --abk-radius-lg: 20px;
+  --abk-radius-xl: 28px;
+  --abk-radius-pill: 99px;
+
+  /* Type families */
+  --abk-font-display: 'Space Grotesk', sans-serif;
+  --abk-font-body: 'Instrument Sans', sans-serif;
+}
