@@ -1,1038 +1,371 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agência BK - Sites que Transformam Negócios</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presença Digital Completa · Agencia BK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #ffffff;
-      color: #1a1a1a;
-      line-height: 1.6;
-      overflow-x: hidden;
+    :root { --accent: #C8F04A; --accent-ink: #0B0C0E; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #0B0C0E; }
+    body { font-family: 'Instrument Sans', sans-serif; color: #F2F3F0; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #E4FF8A; }
+    ::selection { background: var(--accent); color: #0B0C0E; }
+
+    .cta { transition: background .2s ease, box-shadow .2s ease, color .2s ease; }
+    .cta:hover { background: #E4FF8A !important; color: #0B0C0E !important; }
+    .cta-glow:hover { box-shadow: 0 0 60px rgba(200,240,74,0.4) !important; }
+    .cta-glow-lg:hover { box-shadow: 0 0 80px rgba(200,240,74,0.5) !important; }
+
+    .hero-mockup {
+      position: absolute; inset: 0; border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(200,240,74,0.12), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 12px, transparent 12px 24px),
+        #16181C;
+      display: flex; align-items: center; justify-content: center;
+      color: #6B6F77; font-size: 15px; letter-spacing: 0.02em;
+      border: 1px dashed rgba(255,255,255,0.12);
     }
 
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(50px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes slideInLeft {
-      from { opacity: 0; transform: translateX(-50px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes floatIn {
-      from { opacity: 0; transform: translateY(40px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
-    }
-
-    /* Navbar */
-    nav {
-      position: sticky;
-      top: 0;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      z-index: 1000;
-      padding: 24px 0;
-      border-bottom: 1px solid rgba(0, 44, 102, 0.1);
-    }
-    .nav-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .nav-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: #002C66;
-      letter-spacing: -0.5px;
-      text-decoration: none;
-    }
-    .nav-links {
-      display: flex;
-      gap: 48px;
-      align-items: center;
-    }
-    .nav-links a {
-      font-size: 14px;
-      color: #1a1a1a;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-    .nav-links a:hover { color: #002C66; }
-    .btn-primary {
-      background: #002C66;
-      color: #ffffff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background 0.3s;
-      font-family: 'Inter', sans-serif;
-    }
-    .btn-primary:hover { background: #001a3d; }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #ffffff 0%, #f8f9fb 100%);
-      overflow: hidden;
-      padding: 80px 40px;
-    }
-    .hero-blob-1 {
-      position: absolute;
-      top: -200px;
-      right: -100px;
-      width: 500px;
-      height: 500px;
-      background: rgba(0, 44, 102, 0.08);
-      border-radius: 50%;
-      filter: blur(60px);
-      animation: floatIn 2s ease-out;
-    }
-    .hero-blob-2 {
-      position: absolute;
-      bottom: -150px;
-      left: 100px;
-      width: 400px;
-      height: 400px;
-      background: rgba(212, 175, 55, 0.1);
-      border-radius: 50%;
-      filter: blur(60px);
-      animation: floatIn 2.5s ease-out;
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 10;
-      max-width: 1280px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-      width: 100%;
-    }
-    .hero-content { animation: slideInLeft 1s ease-out; }
-    .hero-content h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 64px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #1a1a1a;
-      margin-bottom: 24px;
-      letter-spacing: -1px;
-    }
-    .hero-content p {
-      font-size: 18px;
-      color: #4a4a4a;
-      line-height: 1.8;
-      margin-bottom: 40px;
-      font-weight: 300;
-    }
-    .hero-features {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 48px;
-    }
-    .hero-feature {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-    .hero-feature-icon { font-size: 20px; margin-top: 4px; }
-    .hero-feature p { font-size: 15px; color: #1a1a1a; font-weight: 600; margin: 0; }
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .btn-hero-primary {
-      background: #002C66;
-      color: #ffffff;
-      border: none;
-      padding: 16px 36px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 4px 16px rgba(0, 44, 102, 0.2);
-      font-family: 'Inter', sans-serif;
-    }
-    .btn-hero-primary:hover {
-      background: #001a3d;
-      box-shadow: 0 8px 24px rgba(0, 44, 102, 0.3);
-    }
-    .btn-hero-outline {
-      background: transparent;
-      color: #002C66;
-      border: 2px solid #002C66;
-      padding: 14px 34px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.3s;
-      font-family: 'Inter', sans-serif;
-    }
-    .btn-hero-outline:hover { background: rgba(0, 44, 102, 0.05); }
-
-    .hero-visual {
-      animation: slideInRight 1s ease-out 0.2s backwards;
-      position: relative;
-      height: 500px;
-    }
-    .hero-shape-1 {
-      position: absolute;
-      top: 0; right: 0;
-      width: 300px; height: 300px;
-      background: linear-gradient(135deg, #002C66 0%, rgba(0, 44, 102, 0.7) 100%);
-      border-radius: 0 0 100px 0;
-      animation: floatIn 1.2s ease-out;
-    }
-    .hero-shape-2 {
-      position: absolute;
-      bottom: 20px; left: 40px;
-      width: 250px; height: 250px;
-      border: 3px solid #D4AF37;
-      border-radius: 0 100px 0 0;
-      animation: floatIn 1.4s ease-out;
-    }
-    .hero-shape-3 {
-      position: absolute;
-      top: 150px; left: 0;
-      width: 200px; height: 200px;
-      background: rgba(212, 175, 55, 0.15);
-      border-radius: 50%;
-      animation: floatIn 1.6s ease-out;
-    }
-    .hero-text-overlay {
-      position: absolute;
-      top: 60px; right: 40px;
-      text-align: center;
-      color: #ffffff;
-      z-index: 5;
-    }
-    .hero-text-overlay .headline {
-      font-size: 48px;
-      font-weight: 700;
-      font-family: 'Cormorant Garamond', serif;
-    }
-    .hero-text-overlay .subline {
-      font-size: 13px;
-      margin-top: 12px;
-      opacity: 0.9;
-    }
-    .hero-scroll {
-      position: absolute;
-      bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
-      text-align: center;
-      animation: pulse 2s ease-in-out infinite;
-    }
-    .hero-scroll .label {
-      font-size: 12px;
-      color: #002C66;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-    .hero-scroll .arrow { font-size: 20px; }
-
-    /* Why section */
-    .why { padding: 120px 40px; background: #ffffff; }
-    .section-inner { max-width: 1280px; margin: 0 auto; }
-    .section-header {
-      max-width: 800px;
-      margin: 0 auto 80px;
-      text-align: center;
-      animation: fadeInUp 1s ease-out;
-    }
-    .section-header h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 24px;
-      letter-spacing: -0.5px;
-    }
-    .section-header p { font-size: 18px; color: #666666; line-height: 1.8; }
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 60px;
-    }
-    .why-item { animation: fadeInUp 1s ease-out backwards; }
-    .why-item .icon { font-size: 32px; margin-bottom: 20px; }
-    .why-item h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      color: #1a1a1a;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-    .why-item p { color: #666666; font-size: 15px; line-height: 1.7; }
-
-    /* Services */
-    .services { padding: 120px 40px; background: #f8f9fb; }
-    .services-header { text-align: center; margin-bottom: 80px; animation: fadeInUp 1s ease-out; }
-    .services-header h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 24px;
-      letter-spacing: -0.5px;
-    }
-    .services-header p { font-size: 18px; color: #666666; max-width: 600px; margin: 0 auto; }
-    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
-    .service-card {
-      background: #ffffff;
-      padding: 48px;
-      border-radius: 8px;
-      border: 1px solid rgba(0, 44, 102, 0.1);
-      transition: all 0.3s;
-      animation: fadeInUp 1s ease-out backwards;
-      cursor: pointer;
-    }
-    .service-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 16px 48px rgba(0, 44, 102, 0.15);
-    }
-    .service-card h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      color: #1a1a1a;
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-    .service-card p { color: #666666; font-size: 15px; line-height: 1.7; }
-
-    /* Portfolio */
-    .portfolio { padding: 120px 40px; background: #ffffff; }
-    .portfolio-header { text-align: center; margin-bottom: 80px; animation: fadeInUp 1s ease-out; }
-    .portfolio-header h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 24px;
-      letter-spacing: -0.5px;
-    }
-    .portfolio-header p { font-size: 18px; color: #666666; max-width: 600px; margin: 0 auto; }
-
-    .carousel-wrapper { position: relative; width: 100%; }
-    .carousel-overflow { overflow: hidden; border-radius: 8px; }
-    .carousel-track {
-      display: flex;
-      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      gap: 40px;
-    }
-    .carousel-slide {
-      min-width: 100%;
-      flex-shrink: 0;
-      background: #ffffff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0, 44, 102, 0.1);
-    }
-    .slide-visual {
-      height: 300px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .slide-visual .inner { text-align: center; color: #ffffff; }
-    .slide-visual .inner .icon { font-size: 48px; margin-bottom: 16px; opacity: 0.8; }
-    .slide-visual .inner .title { font-size: 18px; font-weight: 600; }
-    .slide-body { padding: 40px; }
-    .slide-client {
-      font-size: 12px;
-      color: #D4AF37;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-    }
-    .slide-body h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      color: #1a1a1a;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-    .slide-result { display: flex; gap: 16px; margin-bottom: 24px; }
-    .slide-result .label { font-size: 12px; color: #999999; margin-bottom: 6px; }
-    .slide-result .value { font-size: 20px; color: #002C66; font-weight: 700; }
-    .btn-case {
-      background: #002C66;
-      color: #ffffff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.3s;
-      width: 100%;
-      font-family: 'Inter', sans-serif;
-    }
-    .btn-case:hover { background: #001a3d; }
-
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: #002C66;
-      color: #ffffff;
-      border: none;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 20px;
-      transition: all 0.3s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Inter', sans-serif;
-    }
-    .carousel-btn:hover {
-      background: #001a3d;
-      transform: translateY(-50%) scale(1.1);
-    }
-    .carousel-btn-prev { left: -60px; }
-    .carousel-btn-next { right: -60px; }
-
-    .carousel-dots {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 60px;
-    }
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 2px solid #002C66;
-      background: #ffffff;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-    .dot.active { background: #002C66; }
-    .dot:hover { transform: scale(1.2); }
-
-    /* Processo */
-    .processo { padding: 120px 40px; background: #f8f9fb; }
-    .processo-header { text-align: center; margin-bottom: 80px; animation: fadeInUp 1s ease-out; }
-    .processo-header h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 24px;
-      letter-spacing: -0.5px;
-    }
-    .processo-header p { font-size: 18px; color: #666666; max-width: 600px; margin: 0 auto; }
-    .processo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
-    .processo-step {
-      text-align: center;
-      animation: fadeInUp 1s ease-out backwards;
-    }
-    .step-circle {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 24px;
-      font-size: 32px;
-      font-weight: 700;
-    }
-    .processo-step h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      color: #1a1a1a;
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-    .processo-step p { color: #666666; font-size: 14px; line-height: 1.6; }
-
-    /* Diferenciais */
-    .diferenciais { padding: 120px 40px; background: #ffffff; }
-    .diferenciais-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-    .diferenciais-content { animation: slideInLeft 1s ease-out; }
-    .diferenciais-content h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 44px;
-      font-weight: 700;
-      color: #1a1a1a;
-      margin-bottom: 32px;
-      line-height: 1.3;
-      letter-spacing: -0.5px;
-    }
-    .diferenciais-content > p {
-      font-size: 16px;
-      color: #666666;
-      line-height: 1.8;
-      margin-bottom: 40px;
-    }
-    .diferencial-list { display: flex; flex-direction: column; gap: 24px; }
-    .diferencial-item { display: flex; gap: 16px; }
-    .diferencial-check { font-size: 24px; color: #D4AF37; flex-shrink: 0; }
-    .diferencial-item h4 { font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
-    .diferencial-item p { font-size: 14px; color: #666666; }
-
-    .diferenciais-visual {
-      animation: slideInRight 1s ease-out 0.2s backwards;
-      position: relative;
-      height: 500px;
-    }
-    .dv-bg {
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: linear-gradient(135deg, rgba(0, 44, 102, 0.1) 0%, rgba(212, 175, 55, 0.1) 100%);
-      border-radius: 8px;
-      border: 2px solid rgba(212, 175, 55, 0.3);
-    }
-    .dv-circle-1 {
-      position: absolute;
-      top: 40px; right: 40px;
-      width: 200px; height: 200px;
-      background: linear-gradient(135deg, #002C66 0%, rgba(0, 44, 102, 0.7) 100%);
-      border-radius: 50%;
-      animation: floatIn 1.2s ease-out;
-    }
-    .dv-circle-2 {
-      position: absolute;
-      bottom: 60px; left: 60px;
-      width: 180px; height: 180px;
-      border: 3px solid #D4AF37;
-      border-radius: 50%;
-      animation: floatIn 1.4s ease-out;
-    }
-
-    /* CTA */
-    .cta {
-      padding: 100px 40px;
-      background: linear-gradient(135deg, #002C66 0%, #004d99 100%);
-      color: #ffffff;
-      text-align: center;
-    }
-    .cta-inner { max-width: 800px; margin: 0 auto; }
-    .cta h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 52px;
-      font-weight: 700;
-      margin-bottom: 24px;
-      letter-spacing: -0.5px;
-      animation: fadeInUp 1s ease-out;
-    }
-    .cta p {
-      font-size: 18px;
-      line-height: 1.8;
-      margin-bottom: 48px;
-      opacity: 0.95;
-      animation: fadeInUp 1s ease-out 0.1s backwards;
-    }
-    .btn-cta {
-      background: #D4AF37;
-      color: #002C66;
-      border: none;
-      padding: 18px 48px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 16px;
-      cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-      font-family: 'Inter', sans-serif;
-    }
-    .btn-cta:hover {
-      background: #ffc947;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Footer */
-    footer {
-      background: #1a1a1a;
-      color: #ffffff;
-      padding: 60px 40px;
-      text-align: center;
-    }
-    .footer-inner { max-width: 1280px; margin: 0 auto; }
-    .footer-brand { margin-bottom: 40px; }
-    .footer-brand h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
-    }
-    .footer-brand p { color: #aaaaaa; font-size: 14px; }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
-      margin-bottom: 40px;
-    }
-    .footer-links a {
-      color: #D4AF37;
-      text-decoration: none;
-      font-size: 14px;
-      transition: color 0.3s;
-    }
-    .footer-links a:hover { color: #ffc947; }
-    .footer-copy {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 24px;
-      color: #666666;
-      font-size: 13px;
-    }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .carousel-btn-prev { left: -20px; }
-      .carousel-btn-next { right: -20px; }
-    }
-    @media (max-width: 768px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      .hero-content h1 { font-size: 40px; }
-      .hero-visual { height: 280px; }
-      .why-grid { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: 1fr; }
-      .processo-grid { grid-template-columns: repeat(2, 1fr); }
-      .diferenciais-inner { grid-template-columns: 1fr; }
-      .diferenciais-visual { height: 280px; }
-      .cta h2 { font-size: 36px; }
-      .nav-links { gap: 24px; }
-      .nav-links a { display: none; }
-      .carousel-btn-prev { left: 8px; }
-      .carousel-btn-next { right: 8px; }
+    @media (max-width: 860px) {
+      h1 { font-size: 40px !important; }
+      h2 { font-size: 34px !important; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr !important; }
+      section { padding-left: 20px !important; padding-right: 20px !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="nav-logo">AGÊNCIA BK</a>
-      <div class="nav-links">
-        <a href="#servicos">Serviços</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#processo">Processo</a>
-        <button class="btn-primary">CONTATO</button>
-      </div>
-    </div>
-  </nav>
+<div style="background:#0B0C0E; min-height:100vh; overflow-x:hidden">
+
+  <!-- NAV -->
+  <header style="display:flex; align-items:center; justify-content:space-between; max-width:1120px; margin:0 auto; padding:24px 32px">
+    <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; letter-spacing:-0.02em">Agencia<span style="color:var(--accent)">BK</span></div>
+    <a class="cta" href="https://wa.me/5586999202231?text=Quero%20minha%20presen%C3%A7a%20digital%20profissional" style="font-size:14px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:10px 20px; border-radius:99px">Falar no WhatsApp</a>
+  </header>
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="hero-blob-1"></div>
-    <div class="hero-blob-2"></div>
+  <section style="max-width:1120px; margin:0 auto; padding:64px 32px 80px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px">
+    <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(200,240,74,0.35); padding:8px 16px; border-radius:99px">Presença Digital Completa · Assinatura</div>
+    <h1 style="font-family:'Space Grotesk',sans-serif; font-size:64px; line-height:1.05; letter-spacing:-0.03em; font-weight:700; margin:0; max-width:880px; text-wrap:balance">Transforme sua empresa invisível em uma <span style="color:var(--accent)">autoridade digital</span> incontestável.</h1>
+    <p style="font-size:20px; line-height:1.55; color:#9CA0A8; max-width:620px; margin:0; text-wrap:pretty">Atraia clientes todos os dias com um site de alto padrão — sem tocar em uma única linha de código. Nós cuidamos de tudo.</p>
+    <div style="display:flex; gap:24px; align-items:center; flex-wrap:wrap; justify-content:center">
+      <a class="cta cta-glow" href="https://wa.me/5586999202231?text=Quero%20minha%20presen%C3%A7a%20digital%20profissional" style="font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:18px 36px; border-radius:99px; box-shadow:0 0 40px rgba(200,240,74,0.25)">Quero minha presença digital →</a>
+      <div style="display:flex; gap:10px; align-items:center; font-size:15px; color:#C9CCD2">
+        <span style="display:flex; align-items:center; justify-content:center; width:22px; height:22px; border:1.5px solid var(--accent); border-radius:50%; color:var(--accent); font-size:12px; font-weight:700">✓</span>
+        Ativação em até 7 dias
+      </div>
+    </div>
+    <div style="display:flex; gap:36px; align-items:center; flex-wrap:wrap; justify-content:center">
+      <div style="display:flex; gap:10px; align-items:center; font-size:15px; color:#C9CCD2">
+        <span style="color:var(--accent); font-size:16px; letter-spacing:2px">★★★★★</span>
+        Avaliação 5.0 dos nossos clientes
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; font-size:15px; color:#C9CCD2">
+        <svg width="18" height="20" viewBox="0 0 18 20" fill="none" style="flex-shrink:0"><path d="M9 1 L17 4 V10 C17 15 13.5 18 9 19.5 C4.5 18 1 15 1 10 V4 Z" stroke="var(--accent)" stroke-width="1.6" fill="none"></path></svg>
+        Garantia tripla inclusa
+      </div>
+    </div>
+    <div style="width:100%; max-width:960px; margin-top:24px; border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:10px; background:#131417">
+      <div style="position:relative; width:100%; height:480px">
+        <div class="hero-mockup">Mockup do site (desktop + celular)</div>
+      </div>
+    </div>
+  </section>
 
-    <div class="hero-inner">
-      <div class="hero-content">
-        <h1>Sites que posicionam sua marca e geram oportunidades.</h1>
-        <p>Ajudamos empresas a construir uma presença digital profissional com sites rápidos, estratégicos e preparados para converter visitantes em clientes.</p>
+  <!-- STATS -->
+  <section style="border-top:1px solid rgba(255,255,255,0.08); border-bottom:1px solid rgba(255,255,255,0.08); background:#0E0F12">
+    <div style="max-width:1120px; margin:0 auto; padding:112px 32px; display:flex; flex-direction:column; align-items:center; gap:32px">
+      <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(200,240,74,0.35); padding:8px 16px; border-radius:99px">A nova realidade do mercado</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:52px; line-height:1.08; letter-spacing:-0.03em; font-weight:700; margin:0; max-width:820px; text-align:center; text-wrap:balance"><span style="color:var(--accent)">90%</span> das decisões B2B começam com uma busca no Google.</h2>
+      <p style="margin:0; font-size:18px; line-height:1.65; color:#9CA0A8; max-width:660px; text-align:center; text-wrap:pretty">Se o seu cliente em potencial procura pelo seu serviço e encontra um perfil amador — ou pior, não encontra nada — ele fecha com o seu concorrente. Sua credibilidade é julgada nos primeiros <span style="color:#F2F3F0; font-weight:600">3 segundos</span>.</p>
+      <div class="grid-3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; width:100%; max-width:1000px; margin-top:16px">
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:36px 24px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center">
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:var(--accent); letter-spacing:-0.02em">90%</div>
+          <p style="margin:0; font-size:15px; line-height:1.5; color:#9CA0A8">buscam no Google antes de contratar</p>
+        </div>
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:36px 24px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center">
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:var(--accent); letter-spacing:-0.02em">3s</div>
+          <p style="margin:0; font-size:15px; line-height:1.5; color:#9CA0A8">para formar a primeira impressão</p>
+        </div>
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:36px 24px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center">
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:var(--accent); letter-spacing:-0.02em">24/7</div>
+          <p style="margin:0; font-size:15px; line-height:1.5; color:#9CA0A8">seu concorrente está sendo encontrado</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div class="hero-features">
-          <div class="hero-feature">
-            <div class="hero-feature-icon">🚀</div>
-            <div><p>Sites modernos e responsivos</p></div>
+  <!-- MANIFESTO -->
+  <section style="max-width:1120px; margin:0 auto; padding:112px 32px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px">
+    <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(200,240,74,0.35); padding:8px 16px; border-radius:99px">Manifesto</div>
+    <h2 style="font-family:'Space Grotesk',sans-serif; font-size:56px; line-height:1.08; letter-spacing:-0.03em; font-weight:700; margin:0; text-wrap:balance">Chega de <span style="color:var(--accent)">amadorismo</span>.</h2>
+    <div style="display:flex; flex-direction:column; gap:20px; max-width:720px">
+      <p style="font-size:18px; line-height:1.65; color:#9CA0A8; margin:0; text-wrap:pretty">Chega de depender do "boca a boca" ou de redes sociais que mudam o algoritmo e derrubam seu alcance a cada dia.</p>
+      <p style="font-size:18px; line-height:1.65; color:#9CA0A8; margin:0; text-wrap:pretty">Você é um profissional de excelência — e sua vitrine na internet precisa refletir o valor real do seu trabalho. A tecnologia deve trabalhar por você, não consumir seu tempo.</p>
+      <p style="font-size:18px; line-height:1.65; color:#F2F3F0; margin:0; font-weight:600">Você não precisa de agência cara nem de semanas montando site sozinho. Precisa de uma estrutura que funciona.</p>
+    </div>
+  </section>
+
+  <!-- ENTREGÁVEIS -->
+  <section id="oferta" style="background:#0E0F12; border-top:1px solid rgba(255,255,255,0.08)">
+    <div style="max-width:1120px; margin:0 auto; padding:112px 32px; display:flex; flex-direction:column; align-items:center; gap:48px">
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:24px">
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(200,240,74,0.35); padding:8px 16px; border-radius:99px">O que você recebe</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:52px; line-height:1.1; letter-spacing:-0.03em; font-weight:700; margin:0; max-width:840px; text-wrap:balance">Uma máquina de credibilidade funcionando <span style="color:var(--accent)">24h por dia</span>.</h2>
+      </div>
+      <div class="grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:24px; width:100%">
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:40px; display:flex; flex-direction:column; gap:18px">
+          <div style="width:48px; height:48px; border-radius:12px; background:var(--accent); display:flex; align-items:center; justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#0B0C0E" stroke-width="1.8"></circle><ellipse cx="11" cy="11" rx="4" ry="9" stroke="#0B0C0E" stroke-width="1.8"></ellipse><line x1="2" y1="11" x2="20" y2="11" stroke="#0B0C0E" stroke-width="1.8"></line></svg>
           </div>
-          <div class="hero-feature">
-            <div class="hero-feature-icon">🔍</div>
-            <div><p>Otimizados para Google (SEO)</p></div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; margin:0">Site Profissional no Ar</h3>
+          <p style="margin:0; font-size:16px; line-height:1.6; color:#9CA0A8">Design moderno, responsivo e focado em conversão. Feito para transformar visitante em cliente.</p>
+        </div>
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:40px; display:flex; flex-direction:column; gap:18px">
+          <div style="width:48px; height:48px; border-radius:12px; background:var(--accent); display:flex; align-items:center; justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8.5" stroke="#0B0C0E" stroke-width="1.8"></circle><path d="M7.5 11 L10 13.5 L14.5 8.5" stroke="#0B0C0E" stroke-width="1.8" fill="none"></path></svg>
           </div>
-          <div class="hero-feature">
-            <div class="hero-feature-icon">🎯</div>
-            <div><p>Focados em conversão e geração de leads</p></div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; margin:0">Domínio Personalizado</h3>
+          <p style="margin:0; font-size:16px; line-height:1.6; color:#9CA0A8">O seu nome ou da sua empresa registrado oficialmente (ex: suaempresa.com.br).</p>
+        </div>
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:40px; display:flex; flex-direction:column; gap:18px">
+          <div style="width:48px; height:48px; border-radius:12px; background:var(--accent); display:flex; align-items:center; justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="4" width="16" height="6" rx="2" stroke="#0B0C0E" stroke-width="1.8"></rect><rect x="3" y="12" width="16" height="6" rx="2" stroke="#0B0C0E" stroke-width="1.8"></rect><circle cx="6.5" cy="7" r="1" fill="#0B0C0E"></circle><circle cx="6.5" cy="15" r="1" fill="#0B0C0E"></circle></svg>
           </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; margin:0">Hospedagem de Alta Performance</h3>
+          <p style="margin:0; font-size:16px; line-height:1.6; color:#9CA0A8">Servidores rápidos e seguros, inclusos no pacote. Uptime de 99.9%.</p>
         </div>
-
-        <div class="hero-actions">
-          <button class="btn-hero-primary">Solicitar Orçamento</button>
-          <button class="btn-hero-outline">Ver Projetos</button>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="hero-shape-1"></div>
-        <div class="hero-shape-2"></div>
-        <div class="hero-shape-3"></div>
-        <div class="hero-text-overlay">
-          <div class="headline">Design Premium</div>
-          <div class="subline">Sites estratégicos para seu crescimento</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-scroll">
-      <div class="label">EXPLORE</div>
-      <div class="arrow">↓</div>
-    </div>
-  </section>
-
-  <!-- WHY -->
-  <section class="why">
-    <div class="section-inner">
-      <div class="section-header">
-        <h2>Por que sua empresa precisa de um site profissional?</h2>
-        <p>Hoje, seu cliente pesquisa antes de comprar. Um site profissional transmite confiança, aumenta percepção de valor e transforma visitantes em oportunidades.</p>
-      </div>
-
-      <div class="why-grid">
-        <div class="why-item" style="animation-delay: 0.1s;">
-          <div class="icon">👑</div>
-          <h3>Mais autoridade para sua marca</h3>
-          <p>Uma presença digital sólida posiciona sua marca como referência no mercado.</p>
-        </div>
-        <div class="why-item" style="animation-delay: 0.2s;">
-          <div class="icon">🌐</div>
-          <h3>Presença digital profissional</h3>
-          <p>Seja encontrado por seus clientes ideais no momento certo.</p>
-        </div>
-        <div class="why-item" style="animation-delay: 0.3s;">
-          <div class="icon">✨</div>
-          <h3>Melhor experiência para clientes</h3>
-          <p>Sites pensados para converter: navegação clara, carregamento rápido e foco em resultados.</p>
-        </div>
-        <div class="why-item" style="animation-delay: 0.4s;">
-          <div class="icon">📈</div>
-          <h3>Mais oportunidades comerciais</h3>
-          <p>Seu site trabalha para você 24/7, gerando leads e ampliando seu alcance.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="servicos" class="services">
-    <div class="section-inner">
-      <div class="services-header">
-        <h2>Serviços Premium</h2>
-        <p>Soluções completas para posicionar sua marca e gerar resultados reais.</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="service-card" style="animation-delay: 0s;">
-          <h3>Criação de Sites Premium</h3>
-          <p>Sites personalizados, modernos e alinhados ao posicionamento da sua marca. Cada projeto é único e estratégico.</p>
-        </div>
-        <div class="service-card" style="animation-delay: 0.1s;">
-          <h3>Design Estratégico</h3>
-          <p>Interfaces pensadas para transmitir confiança, melhorar a experiência do usuário e gerar resultados reais.</p>
-        </div>
-        <div class="service-card" style="animation-delay: 0.2s;">
-          <h3>SEO e Performance</h3>
-          <p>Sites rápidos, otimizados para mecanismos de busca e preparados para aparecer na frente dos seus concorrentes.</p>
-        </div>
-        <div class="service-card" style="animation-delay: 0.3s;">
-          <h3>Conversão e Leads</h3>
-          <p>Estrutura estratégica focada em transformar visitantes em contatos, oportunidades e clientes reais.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PORTFOLIO -->
-  <section id="portfolio" class="portfolio">
-    <div class="section-inner">
-      <div class="portfolio-header">
-        <h2>Portfólio</h2>
-        <p>Projetos estratégicos que geraram resultados reais para nossos clientes.</p>
-      </div>
-
-      <div class="carousel-wrapper">
-        <div class="carousel-overflow">
-          <div class="carousel-track" id="carouselTrack">
-
-            <div class="carousel-slide">
-              <div class="slide-visual" style="background: linear-gradient(135deg, #002C66 0%, rgba(0, 44, 102, 0.7) 100%);">
-                <div class="inner"><div class="icon">🎨</div><div class="title">Plataforma de Consultoria Digital</div></div>
-              </div>
-              <div class="slide-body">
-                <div class="slide-client">TechFlow Consulting</div>
-                <h3>Plataforma de Consultoria Digital</h3>
-                <div class="slide-result">
-                  <div><div class="label">RESULTADO</div><div class="value">+250% em leads</div></div>
-                </div>
-                <button class="btn-case">Ver Case Completo</button>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="slide-visual" style="background: linear-gradient(135deg, #004d99 0%, rgba(0, 44, 102, 0.7) 100%);">
-                <div class="inner"><div class="icon">🎨</div><div class="title">E-commerce Premium</div></div>
-              </div>
-              <div class="slide-body">
-                <div class="slide-client">Boutique Aurora</div>
-                <h3>E-commerce Premium</h3>
-                <div class="slide-result">
-                  <div><div class="label">RESULTADO</div><div class="value">+180% em vendas</div></div>
-                </div>
-                <button class="btn-case">Ver Case Completo</button>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="slide-visual" style="background: linear-gradient(135deg, #002C66 0%, rgba(0, 44, 102, 0.7) 100%);">
-                <div class="inner"><div class="icon">🎨</div><div class="title">Site Institucional</div></div>
-              </div>
-              <div class="slide-body">
-                <div class="slide-client">Legal Estratégia</div>
-                <h3>Site Institucional</h3>
-                <div class="slide-result">
-                  <div><div class="label">RESULTADO</div><div class="value">+320% em consultoria</div></div>
-                </div>
-                <button class="btn-case">Ver Case Completo</button>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="slide-visual" style="background: linear-gradient(135deg, #004d99 0%, rgba(0, 44, 102, 0.7) 100%);">
-                <div class="inner"><div class="icon">🎨</div><div class="title">Portal de Agendamentos</div></div>
-              </div>
-              <div class="slide-body">
-                <div class="slide-client">Essence Beauty</div>
-                <h3>Portal de Agendamentos</h3>
-                <div class="slide-result">
-                  <div><div class="label">RESULTADO</div><div class="value">+145% em bookings</div></div>
-                </div>
-                <button class="btn-case">Ver Case Completo</button>
-              </div>
-            </div>
-
-            <div class="carousel-slide">
-              <div class="slide-visual" style="background: linear-gradient(135deg, #002C66 0%, rgba(0, 44, 102, 0.7) 100%);">
-                <div class="inner"><div class="icon">🎨</div><div class="title">Plataforma Imobiliária</div></div>
-              </div>
-              <div class="slide-body">
-                <div class="slide-client">Premium Imóveis</div>
-                <h3>Plataforma Imobiliária</h3>
-                <div class="slide-result">
-                  <div><div class="label">RESULTADO</div><div class="value">+290% em contatos</div></div>
-                </div>
-                <button class="btn-case">Ver Case Completo</button>
-              </div>
-            </div>
-
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:40px; display:flex; flex-direction:column; gap:18px">
+          <div style="width:48px; height:48px; border-radius:12px; background:var(--accent); display:flex; align-items:center; justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M13.5 3.5 A5 5 0 0 0 8 10 L3.5 14.5 A1.8 1.8 0 0 0 6 17 L10.5 12.5 A5 5 0 0 0 17 7 L14 10 L11 7 Z" stroke="#0B0C0E" stroke-width="1.8" fill="none" stroke-linejoin="round"></path></svg>
           </div>
-        </div>
-
-        <button class="carousel-btn carousel-btn-prev" id="prevBtn">←</button>
-        <button class="carousel-btn carousel-btn-next" id="nextBtn">→</button>
-      </div>
-
-      <div class="carousel-dots" id="carouselDots">
-        <button class="dot active" data-slide="0"></button>
-        <button class="dot" data-slide="1"></button>
-        <button class="dot" data-slide="2"></button>
-        <button class="dot" data-slide="3"></button>
-        <button class="dot" data-slide="4"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESSO -->
-  <section id="processo" class="processo">
-    <div class="section-inner">
-      <div class="processo-header">
-        <h2>Como Funciona</h2>
-        <p>Processo estratégico, transparente e focado em seus resultados.</p>
-      </div>
-
-      <div class="processo-grid">
-        <div class="processo-step" style="animation-delay: 0.1s;">
-          <div class="step-circle" style="background: linear-gradient(135deg, #002C66 0%, #004d99 100%); color: #ffffff;">1</div>
-          <h3>Estratégia</h3>
-          <p>Entendemos o negócio, público e objetivos para criar uma base sólida.</p>
-        </div>
-        <div class="processo-step" style="animation-delay: 0.2s;">
-          <div class="step-circle" style="background: linear-gradient(135deg, #004d99 0%, #D4AF37 100%); color: #ffffff;">2</div>
-          <h3>Design</h3>
-          <p>Criamos uma experiência visual alinhada à sua marca e objetivos.</p>
-        </div>
-        <div class="processo-step" style="animation-delay: 0.3s;">
-          <div class="step-circle" style="background: linear-gradient(135deg, #D4AF37 0%, #ffc947 100%); color: #1a1a1a;">3</div>
-          <h3>Desenvolvimento</h3>
-          <p>Construímos um site rápido, responsivo e otimizado para resultados.</p>
-        </div>
-        <div class="processo-step" style="animation-delay: 0.4s;">
-          <div class="step-circle" style="background: linear-gradient(135deg, #ffc947 0%, #D4AF37 100%); color: #1a1a1a;">4</div>
-          <h3>Publicação</h3>
-          <p>Entregamos uma presença digital pronta para gerar oportunidades.</p>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; margin:0">Manutenção Contínua</h3>
+          <p style="margin:0; font-size:16px; line-height:1.6; color:#9CA0A8">A nossa equipe garante que tudo funcione nos bastidores, sem você mover um dedo.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- DIFERENCIAIS -->
-  <section class="diferenciais">
-    <div class="section-inner">
-      <div class="diferenciais-inner">
-        <div class="diferenciais-content">
-          <h2>Não criamos apenas sites. Criamos ativos digitais.</h2>
-          <p>Cada projeto é estratégico, pensado para gerar confiança, aumentar sua autoridade e transformar visitantes em oportunidades reais.</p>
+  <!-- BÔNUS -->
+  <section style="max-width:1120px; margin:0 auto; padding:112px 32px; display:flex; flex-direction:column; gap:48px">
+    <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:24px; align-self:center">
+      <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(200,240,74,0.35); padding:8px 16px; border-radius:99px">Bônus exclusivos</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:52px; line-height:1.1; letter-spacing:-0.03em; font-weight:700; margin:0; max-width:840px; text-wrap:balance">Um ecossistema digital <span style="color:var(--accent)">imbatível</span>.</h2>
+      <p style="margin:0; font-size:18px; line-height:1.6; color:#9CA0A8; max-width:640px; text-wrap:pretty">Ferramentas que, sozinhas, custariam muito mais caro. Todas inclusas na sua assinatura.</p>
+    </div>
+    <div class="grid-3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:20px">
+      <div style="background:#131417; border:1px solid rgba(200,240,74,0.25); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent)">Bônus 1</div>
+          <div style="font-size:12px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:4px 12px; border-radius:99px">Incluso</div>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; margin:0">E-mail Profissional Corporativo</h3>
+        <p style="margin:0; font-size:15px; line-height:1.6; color:#9CA0A8">Um endereço como <span style="color:#F2F3F0; font-weight:600">contato@suaempresa.com.br</span>. Credibilidade imediata em propostas e orçamentos.</p>
+        <p style="margin:0; font-size:14px; line-height:1.6; color:#9CA0A8">Entregue configurado direto no seu Gmail atual — você continua no aplicativo que já conhece.</p>
+      </div>
+      <div style="background:#131417; border:1px solid rgba(200,240,74,0.25); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent)">Bônus 2</div>
+          <div style="font-size:12px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:4px 12px; border-radius:99px">R$ 29,90/mês grátis</div>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; margin:0">Review Catcher</h3>
+        <p style="margin:0; font-size:15px; line-height:1.6; color:#9CA0A8">Blindagem de reputação no Google: clientes satisfeitos vão direto dar <span style="color:#F2F3F0; font-weight:600">5 estrelas</span>.</p>
+        <p style="margin:0; font-size:14px; line-height:1.6; color:#9CA0A8">Insatisfeitos caem em um formulário interno no seu e-mail — sua nota pública fica protegida.</p>
+      </div>
+      <div style="background:#131417; border:1px solid rgba(200,240,74,0.25); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <div style="font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent)">Bônus 3</div>
+          <div style="font-size:12px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:4px 12px; border-radius:99px">R$ 29,90/mês grátis</div>
+        </div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; margin:0">App AgregaLink</h3>
+        <p style="margin:0; font-size:15px; line-height:1.6; color:#9CA0A8">Página de links no <span style="color:#F2F3F0; font-weight:600">seu próprio domínio</span>: WhatsApp, redes sociais, portfólio.</p>
+        <p style="margin:0; font-size:14px; line-height:1.6; color:#9CA0A8">Fim das ferramentas genéricas na bio. Todo o seu tráfego centralizado, contato a um clique.</p>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:center">
+      <a class="cta" href="https://wa.me/5586999202231?text=Quero%20minha%20presen%C3%A7a%20digital%20profissional" style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:16px 32px; border-radius:99px">Garantir os bônus na minha assinatura →</a>
+    </div>
+  </section>
 
-          <div class="diferencial-list">
-            <div class="diferencial-item">
-              <div class="diferencial-check">✓</div>
-              <div>
-                <h4>Design Personalizado</h4>
-                <p>Único para sua marca, não templates genéricos.</p>
-              </div>
-            </div>
-            <div class="diferencial-item">
-              <div class="diferencial-check">✓</div>
-              <div>
-                <h4>Código Otimizado</h4>
-                <p>Performance máxima, carregamento rápido garantido.</p>
-              </div>
-            </div>
-            <div class="diferencial-item">
-              <div class="diferencial-check">✓</div>
-              <div>
-                <h4>Experiência Mobile</h4>
-                <p>Perfeito em qualquer dispositivo, qualquer tela.</p>
-              </div>
-            </div>
-            <div class="diferencial-item">
-              <div class="diferencial-check">✓</div>
-              <div>
-                <h4>Foco em Resultados</h4>
-                <p>Estrutura pensada para conversão e geração de leads.</p>
-              </div>
-            </div>
-            <div class="diferencial-item">
-              <div class="diferencial-check">✓</div>
-              <div>
-                <h4>Comunicação Profissional</h4>
-                <p>Transparência total do início ao fim do projeto.</p>
-              </div>
-            </div>
+  <!-- COMPARATIVO -->
+  <section style="background:#0E0F12; border-top:1px solid rgba(255,255,255,0.08)">
+    <div style="max-width:920px; margin:0 auto; padding:112px 32px; display:flex; flex-direction:column; gap:48px">
+      <div style="display:flex; flex-direction:column; gap:16px; text-align:center; align-items:center">
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(200,240,74,0.35); padding:8px 16px; border-radius:99px">Faça as contas</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:44px; line-height:1.1; letter-spacing:-0.02em; font-weight:700; margin:0; max-width:640px; text-wrap:balance">O valor real vs. o seu investimento</h2>
+      </div>
+      <div class="grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:stretch">
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:44px; display:flex; flex-direction:column; gap:24px">
+          <div style="display:flex; flex-direction:column; gap:10px">
+            <div style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#9CA0A8">Agência tradicional</div>
+            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; margin:0; letter-spacing:-0.02em">Cobrança fragmentada</h3>
           </div>
+          <div style="display:flex; flex-direction:column">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px"><span style="color:#9CA0A8">Criação do site</span><span style="color:#F2F3F0; font-weight:600">R$ 2.500 – R$ 4.000</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px"><span style="color:#9CA0A8">Hospedagem mensal</span><span style="color:#F2F3F0; font-weight:600">R$ 80</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px"><span style="color:#9CA0A8">E-mail corporativo</span><span style="color:#F2F3F0; font-weight:600">R$ 45</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px"><span style="color:#9CA0A8">Blindagem de avaliações</span><span style="color:#F2F3F0; font-weight:600">R$ 89</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px"><span style="color:#9CA0A8">Página de links</span><span style="color:#F2F3F0; font-weight:600">R$ 29</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:14px 0; font-size:15px"><span style="color:#9CA0A8">Manutenção</span><span style="color:#F2F3F0; font-weight:600">R$ 150+</span></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:auto; padding-top:16px">
+            <span style="font-size:15px; color:#9CA0A8">Total no primeiro ano</span>
+            <span style="font-family:'Space Grotesk',sans-serif; font-size:36px; font-weight:700; color:#FF6B5E; letter-spacing:-0.02em">R$ 6.900+</span>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; font-size:14px; color:#9CA0A8"><span style="color:#FF6B5E; font-weight:700">✕</span> Múltiplos fornecedores e boletos</div>
         </div>
+        <div style="background:linear-gradient(180deg, rgba(200,240,74,0.07) 0%, rgba(200,240,74,0.01) 100%), #131417; border:1px solid rgba(200,240,74,0.45); border-radius:20px; padding:44px; display:flex; flex-direction:column; gap:24px; box-shadow:0 0 60px rgba(200,240,74,0.08)">
+          <div style="display:flex; flex-direction:column; gap:10px">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px">
+              <div style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent)">Agencia BK — Assinatura</div>
+              <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#0B0C0E; background:var(--accent); padding:5px 12px; border-radius:99px">Recomendado</div>
+            </div>
+            <h3 style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; margin:0; letter-spacing:-0.02em">Presença Digital Completa</h3>
+          </div>
+          <div style="display:flex; flex-direction:column">
+            <div style="display:flex; gap:12px; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Criação do site profissional</div>
+            <div style="display:flex; gap:12px; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Hospedagem de alta performance</div>
+            <div style="display:flex; gap:12px; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> E-mail corporativo no seu Gmail</div>
+            <div style="display:flex; gap:12px; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Review Catcher (blindagem de reputação)</div>
+            <div style="display:flex; gap:12px; align-items:center; padding:14px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> App AgregaLink (página de links)</div>
+            <div style="display:flex; gap:12px; align-items:center; padding:14px 0; font-size:15px; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Manutenção contínua e suporte</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px; margin-top:auto">
+            <div style="font-size:14px; color:#9CA0A8; text-decoration:line-through">De R$ 6.900 no primeiro ano</div>
+            <div style="display:flex; align-items:baseline; gap:8px">
+              <span style="font-family:'Space Grotesk',sans-serif; font-size:52px; font-weight:700; letter-spacing:-0.03em; line-height:1; color:var(--accent)">R$ 190</span>
+              <span style="font-size:17px; font-weight:600; color:#9CA0A8">/mês</span>
+            </div>
+            <div style="font-size:13px; color:#9CA0A8">contrato anual de fidelidade</div>
+          </div>
+          <a class="cta" href="https://wa.me/5586999202231?text=Quero%20minha%20presen%C3%A7a%20digital%20profissional" style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:16px 32px; border-radius:99px; text-align:center">Assinar agora →</a>
+        </div>
+      </div>
+      <p style="margin:0; text-align:center; font-size:16px; line-height:1.6; color:#9CA0A8">É menos do que <span style="color:#F2F3F0; font-weight:600">um almoço de negócios</span> para garantir que sua empresa esteja impecável 365 dias por ano.</p>
+    </div>
+  </section>
 
-        <div class="diferenciais-visual">
-          <div class="dv-bg"></div>
-          <div class="dv-circle-1"></div>
-          <div class="dv-circle-2"></div>
+  <!-- PREÇO -->
+  <section style="max-width:1120px; margin:0 auto; padding:112px 32px; display:flex; justify-content:center">
+    <div style="background:linear-gradient(180deg, #16181C 0%, #101114 100%); border:1px solid rgba(200,240,74,0.35); border-radius:28px; padding:64px; max-width:720px; width:100%; display:flex; flex-direction:column; align-items:center; text-align:center; gap:24px; box-shadow:0 0 80px rgba(200,240,74,0.08)">
+      <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent)">Assinatura Presença Digital Completa</div>
+      <div style="display:flex; align-items:baseline; gap:8px">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; color:#9CA0A8">R$</span>
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:96px; font-weight:700; letter-spacing:-0.04em; line-height:1; color:#F2F3F0">190</span>
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600; color:#9CA0A8">/mês</span>
+      </div>
+      <p style="margin:0; font-size:16px; line-height:1.6; color:#9CA0A8; max-width:480px; text-wrap:pretty">Contrato anual de fidelidade. Sem custo de criação. Menos que um almoço de negócios para ter sua empresa impecável na internet os 365 dias do ano.</p>
+      <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start; margin:8px 0">
+        <div style="display:flex; gap:10px; align-items:center; font-size:15px; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Site + domínio + hospedagem + manutenção</div>
+        <div style="display:flex; gap:10px; align-items:center; font-size:15px; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> E-mail corporativo no seu Gmail</div>
+        <div style="display:flex; gap:10px; align-items:center; font-size:15px; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Review Catcher + App AgregaLink inclusos</div>
+      </div>
+      <a class="cta cta-glow" href="https://wa.me/5586999202231?text=Quero%20minha%20presen%C3%A7a%20digital%20profissional" style="font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:20px 44px; border-radius:99px; box-shadow:0 0 40px rgba(200,240,74,0.3)">Quero minha presença digital profissional agora</a>
+      <div style="font-size:13px; color:#9CA0A8">Atendimento imediato pelo WhatsApp · Vagas limitadas por mês</div>
+    </div>
+  </section>
+
+  <!-- GARANTIA -->
+  <section style="background:#0E0F12; border-top:1px solid rgba(255,255,255,0.08)">
+    <div style="max-width:1120px; margin:0 auto; padding:112px 32px; display:flex; flex-direction:column; align-items:center; gap:48px">
+      <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:24px">
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(200,240,74,0.35); padding:8px 16px; border-radius:99px">Garantia tripla</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:52px; line-height:1.1; letter-spacing:-0.03em; font-weight:700; margin:0; text-wrap:balance">O risco é <span style="color:var(--accent)">todo nosso</span>.</h2>
+      </div>
+      <div class="grid-3" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; width:100%">
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:44px 32px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px">
+          <div style="width:64px; height:64px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="10" stroke="#0B0C0E" stroke-width="2"></circle><path d="M13 7.5 V13 L16.5 15.5" stroke="#0B0C0E" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; margin:0">Uptime 99.9%</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; color:#9CA0A8">Seu site e e-mails sempre disponíveis, apoiados por infraestrutura de ponta.</p>
+        </div>
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:44px 32px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px">
+          <div style="width:64px; height:64px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M16 4 A6 6 0 0 0 9.5 12 L4.5 17 A2.1 2.1 0 0 0 7.5 20 L12.5 15 A6 6 0 0 0 20.5 8.5 L17 12 L13.5 8.5 Z" stroke="#0B0C0E" stroke-width="2" fill="none" stroke-linejoin="round"></path></svg>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; margin:0">Zero dor de cabeça</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; color:#9CA0A8">Qualquer problema técnico, nossa equipe resolve sem custo adicional.</p>
+        </div>
+        <div style="background:#131417; border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:44px 32px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:16px">
+          <div style="width:64px; height:64px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="10" stroke="#0B0C0E" stroke-width="2"></circle><path d="M8.5 13 L11.5 16 L17.5 10" stroke="#0B0C0E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; margin:0">Aprovação do design</h3>
+          <p style="margin:0; font-size:15px; line-height:1.6; color:#9CA0A8">O site só vai ao ar quando você aprovar a apresentação inicial.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta">
-    <div class="cta-inner">
-      <h2>Seu negócio merece um site à altura da sua marca.</h2>
-      <p>Vamos construir uma presença digital profissional capaz de gerar confiança e novas oportunidades.</p>
-      <button class="btn-cta">Falar com a Agência BK</button>
+  <!-- DOIS CAMINHOS -->
+  <section style="max-width:1120px; margin:0 auto; padding:112px 32px; display:flex; flex-direction:column; gap:48px">
+    <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:24px">
+      <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(200,240,74,0.35); padding:8px 16px; border-radius:99px">Os dois caminhos</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:52px; line-height:1.1; letter-spacing:-0.03em; font-weight:700; margin:0; text-wrap:balance">Agora você tem uma escolha.</h2>
+    </div>
+    <div class="grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:stretch">
+      <div style="border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:48px 44px; display:flex; flex-direction:column; gap:22px; background:#0E0F12">
+        <div style="display:flex; gap:14px; align-items:center; font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:600; color:#FF6B5E"><span style="font-weight:700">✕</span> Continuar como está</div>
+        <div style="display:flex; flex-direction:column; gap:16px">
+          <div style="display:flex; gap:14px; font-size:16px; line-height:1.5; color:#9CA0A8"><span style="color:#FF6B5E; font-weight:700">✕</span> Ferramentas separadas e boletos por todo lado</div>
+          <div style="display:flex; gap:14px; font-size:16px; line-height:1.5; color:#9CA0A8"><span style="color:#FF6B5E; font-weight:700">✕</span> E-mail @gmail que passa amadorismo</div>
+          <div style="display:flex; gap:14px; font-size:16px; line-height:1.5; color:#9CA0A8"><span style="color:#FF6B5E; font-weight:700">✕</span> Sem controle sobre sua reputação no Google</div>
+          <div style="display:flex; gap:14px; font-size:16px; line-height:1.5; color:#9CA0A8"><span style="color:#FF6B5E; font-weight:700">✕</span> Perder negócios para concorrentes mais profissionais</div>
+        </div>
+      </div>
+      <div style="border:1px solid rgba(200,240,74,0.5); border-radius:20px; padding:48px 44px; display:flex; flex-direction:column; gap:22px; background:linear-gradient(180deg, rgba(200,240,74,0.06) 0%, rgba(200,240,74,0.01) 100%); box-shadow:0 0 60px rgba(200,240,74,0.1)">
+        <div style="display:flex; gap:14px; align-items:center; font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:600; color:var(--accent)"><span style="font-weight:700">✓</span> O caminho inteligente</div>
+        <div style="display:flex; flex-direction:column; gap:16px">
+          <div style="display:flex; gap:14px; font-size:16px; line-height:1.5; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Delegar sua presença digital para especialistas</div>
+          <div style="display:flex; gap:14px; font-size:16px; line-height:1.5; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Site rápido e e-mail que impõe respeito</div>
+          <div style="display:flex; gap:14px; font-size:16px; line-height:1.5; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Blindagem automática da sua reputação online</div>
+          <div style="display:flex; gap:14px; font-size:16px; line-height:1.5; color:#F2F3F0"><span style="color:var(--accent); font-weight:700">✓</span> Uma única assinatura, previsível e acessível</div>
+        </div>
+        <a class="cta" href="https://wa.me/5586999202231?text=Quero%20minha%20presen%C3%A7a%20digital%20profissional" style="font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:18px 36px; border-radius:99px; text-align:center; margin-top:12px; align-self:flex-start">Escolho o caminho inteligente →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section style="border-top:1px solid rgba(255,255,255,0.08); background:#0E0F12">
+    <div style="max-width:1120px; margin:0 auto; padding:128px 32px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:28px">
+      <div style="font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); border:1px solid rgba(200,240,74,0.35); padding:8px 16px; border-radius:99px">Sua vaga te espera</div>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:60px; line-height:1.08; letter-spacing:-0.03em; font-weight:700; margin:0; max-width:840px; text-wrap:balance">Sua nova presença digital começa com <span style="color:var(--accent)">uma conversa</span>.</h2>
+      <p style="margin:0; font-size:18px; line-height:1.65; color:#9CA0A8; max-width:620px; text-wrap:pretty">Clique no botão abaixo, converse com nossa equipe pelo WhatsApp e reserve sua vaga para darmos início à construção da sua nova autoridade digital.</p>
+      <a class="cta cta-glow-lg" href="https://wa.me/5586999202231?text=Quero%20minha%20presen%C3%A7a%20digital%20profissional" style="font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:600; color:#0B0C0E; background:var(--accent); padding:22px 48px; border-radius:99px; box-shadow:0 0 60px rgba(200,240,74,0.3); margin-top:8px">Quero minha presença digital profissional agora →</a>
+      <div style="display:flex; gap:10px; align-items:center; font-size:15px; color:#9CA0A8">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1.5 A7.5 7.5 0 1 1 3.2 13.8 L1.5 16.5 L4.6 15.6 A7.5 7.5 0 0 1 9 1.5 Z" stroke="var(--accent)" stroke-width="1.5" fill="none" stroke-linejoin="round"></path></svg>
+        Atendimento humano — resposta em minutos
+      </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <h3>AGÊNCIA BK</h3>
-        <p>Criação de sites profissionais, estratégicos e focados em resultados.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#">Instagram</a>
-        <a href="#">WhatsApp</a>
-        <a href="#">E-mail</a>
-      </div>
-      <div class="footer-copy">
-        <p>© 2024 Agência BK. Todos os direitos reservados.</p>
-      </div>
+  <footer style="border-top:1px solid rgba(255,255,255,0.08)">
+    <div style="max-width:1120px; margin:0 auto; padding:32px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap">
+      <div style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px">Agencia<span style="color:var(--accent)">BK</span></div>
+      <div style="font-size:13px; color:#9CA0A8">Presença Digital Completa · Atendimento pelo <a href="https://wa.me/5586999202231?text=Quero%20minha%20presen%C3%A7a%20digital%20profissional">WhatsApp</a></div>
     </div>
   </footer>
 
-  <script>
-    // Carousel
-    (function () {
-      const track = document.getElementById('carouselTrack');
-      const dots = document.querySelectorAll('.dot');
-      const SLIDES = 5;
-      let current = 0;
-      let timer;
+</div>
 
-      function getOffset() {
-        const slideWidth = track.children[0]?.offsetWidth || 0;
-        const gap = 40;
-        return current * (slideWidth + gap);
-      }
-
-      function updatePosition() {
-        track.style.transform = `translateX(-${getOffset()}px)`;
-        dots.forEach((d, i) => d.classList.toggle('active', i === current));
-      }
-
-      function goTo(index) {
-        current = ((index % SLIDES) + SLIDES) % SLIDES;
-        updatePosition();
-      }
-
-      function startTimer() {
-        clearInterval(timer);
-        timer = setInterval(() => goTo(current + 1), 5000);
-      }
-
-      document.getElementById('nextBtn').addEventListener('click', () => {
-        goTo(current + 1);
-        startTimer();
-      });
-      document.getElementById('prevBtn').addEventListener('click', () => {
-        goTo(current - 1);
-        startTimer();
-      });
-      dots.forEach(dot => {
-        dot.addEventListener('click', () => {
-          goTo(parseInt(dot.dataset.slide, 10));
-          startTimer();
-        });
-      });
-
-      startTimer();
-    })();
-  </script>
+<script>
+  // ── Configuração ──────────────────────────────────────────
+  const WHATSAPP_NUMBER = '5586999202231'; // só dígitos, com DDI (55) + DDD
+  const WHATSAPP_MSG    = 'Quero minha presença digital profissional';
+  // ──────────────────────────────────────────────────────────
+  const waLink = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(WHATSAPP_MSG)}`;
+  document.querySelectorAll('a[href*="wa.me"]').forEach(a => { a.href = waLink; });
+</script>
 
 </body>
 </html>
