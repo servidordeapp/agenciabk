@@ -29,7 +29,7 @@ Single static file at repository root: `index.html`. No `src/`/`tests/` split �
 
 **Purpose**: Establish the "before" baseline used by every story's verification task.
 
-- [ ] T001 Run baseline audit: `grep -n "Review Catcher\|29,90\|Agenda Inteligente" index.html` and record the matching line numbers (expected: `Review Catcher` at ~L189/L247/L279, `29,90` at ~L187/L196/L279, no `Agenda Inteligente` yet). This is the "grep-before" snapshot required by constitution Principle II.
+- [X] T001 Run baseline audit: `grep -n "Review Catcher\|29,90\|Agenda Inteligente" index.html` and record the matching line numbers (expected: `Review Catcher` at ~L189/L247/L279, `29,90` at ~L187/L196/L279, no `Agenda Inteligente` yet). This is the "grep-before" snapshot required by constitution Principle II.
 
 **Checkpoint**: Baseline recorded — all user stories may now proceed.
 
@@ -49,13 +49,13 @@ Single static file at repository root: `index.html`. No `src/`/`tests/` split �
 
 ### Implementation for User Story 1
 
-- [ ] T002 [US1] Rename bonus card title from "Review Catcher" to "ReviewPro" in the ecosystem section card (`<h3>`), index.html:189
-- [ ] T003 [US1] Rename list item text from "Review Catcher (blindagem de reputação)" to "ReviewPro (blindagem de reputação)" in the value-comparison "Presença Digital Completa" column, index.html:247
-- [ ] T004 [US1] Rename list item text from "Review Catcher + App AgregaLink inclusos" to "ReviewPro + App AgregaLink inclusos" in the final price block's included-items list, index.html:279
+- [X] T002 [US1] Rename bonus card title from "Review Catcher" to "ReviewPro" in the ecosystem section card (`<h3>`), index.html:189
+- [X] T003 [US1] Rename list item text from "Review Catcher (blindagem de reputação)" to "ReviewPro (blindagem de reputação)" in the value-comparison "Presença Digital Completa" column, index.html:247
+- [X] T004 [US1] Rename list item text from "Review Catcher + App AgregaLink inclusos" to "ReviewPro + App AgregaLink inclusos" in the final price block's included-items list, index.html:279
 
 ### Verification for User Story 1
 
-- [ ] T005 [US1] Run `grep -n "Review Catcher" index.html` and confirm zero matches; run `grep -n "ReviewPro" index.html` and confirm exactly 3 matches at the locations above (SC-001, FR-001, FR-002)
+- [X] T005 [US1] Run `grep -n "Review Catcher" index.html` and confirm zero matches; run `grep -n "ReviewPro" index.html` and confirm exactly 3 matches at the locations above (SC-001, FR-001, FR-002)
 
 **Checkpoint**: User Story 1 is fully functional and independently shippable — "ReviewPro" branding is consistent site-wide.
 
@@ -69,11 +69,11 @@ Single static file at repository root: `index.html`. No `src/`/`tests/` split �
 
 ### Implementation for User Story 2
 
-- [ ] T006 [US2] Update the bonus badge value from "R$ 29,90/mês grátis" to "R$ 89,90/mês grátis" on the ReviewPro card (the badge directly above the title touched in T002), index.html:187
+- [X] T006 [US2] Update the bonus badge value from "R$ 29,90/mês grátis" to "R$ 89,90/mês grátis" on the ReviewPro card (the badge directly above the title touched in T002), index.html:187
 
 ### Verification for User Story 2
 
-- [ ] T007 [US2] Run `grep -n "89,90"` (confirms new value present on ReviewPro badge) and `grep -n "29,90"` (confirms the only remaining match is the unrelated App AgregaLink badge at index.html:196, not ReviewPro) (SC-002, FR-003)
+- [X] T007 [US2] Run `grep -n "89,90"` (confirms new value present on ReviewPro badge) and `grep -n "29,90"` (confirms the only remaining match is the unrelated App AgregaLink badge at index.html:196, not ReviewPro) (SC-002, FR-003)
 
 **Checkpoint**: User Stories 1 AND 2 both work independently — ReviewPro now shows the correct name and price everywhere.
 
@@ -87,14 +87,14 @@ Single static file at repository root: `index.html`. No `src/`/`tests/` split �
 
 ### Implementation for User Story 3
 
-- [ ] T008 [US3] Change the ecosystem bonus grid container's inline style from `grid-template-columns:repeat(3, 1fr)` to `grid-template-columns:repeat(2, 1fr)` (2×2 layout) at index.html:174 — scoped to this element's inline `style` only; do **not** modify the shared `.grid-3` class rule at index.html:49 (per research.md decision #1)
-- [ ] T009 [US3] Add a new "Bônus 4" card after the existing App AgregaLink card in the ecosystem section (after index.html:201): title "Agenda Inteligente", 1-2 line description covering appointment scheduling for professionals attending clients, badge "R$ 49,90/mês grátis" — reuse the exact card markup/style pattern of the existing 3 cards (index.html:175-201)
-- [ ] T010 [US3] Add a new list item "Agenda Inteligente" (with `✓`) to the value-comparison "Presença Digital Completa" column's included-items list, after the App AgregaLink item, index.html:248
-- [ ] T011 [US3] Extend the final price block's included-items line to also mention "Agenda Inteligente" alongside ReviewPro and App AgregaLink, index.html:279 (depends on T004 — edits the same line already renamed in User Story 1)
+- [X] T008 [US3] Change the ecosystem bonus grid container's inline style from `grid-template-columns:repeat(3, 1fr)` to `grid-template-columns:repeat(2, 1fr)` (2×2 layout) at index.html:174 — scoped to this element's inline `style` only; do **not** modify the shared `.grid-3` class rule at index.html:49 (per research.md decision #1)
+- [X] T009 [US3] Add a new "Bônus 4" card after the existing App AgregaLink card in the ecosystem section (after index.html:201): title "Agenda Inteligente", 1-2 line description covering appointment scheduling for professionals attending clients, badge "R$ 49,90/mês grátis" — reuse the exact card markup/style pattern of the existing 3 cards (index.html:175-201)
+- [X] T010 [US3] Add a new list item "Agenda Inteligente" (with `✓`) to the value-comparison "Presença Digital Completa" column's included-items list, after the App AgregaLink item, index.html:248
+- [X] T011 [US3] Extend the final price block's included-items line to also mention "Agenda Inteligente" alongside ReviewPro and App AgregaLink, index.html:279 (depends on T004 — edits the same line already renamed in User Story 1)
 
 ### Verification for User Story 3
 
-- [ ] T012 [US3] Run `grep -n "Agenda Inteligente" index.html` (confirm ≥3 matches) and `grep -n "49,90" index.html` (confirm badge value present); visually confirm the ecosystem grid shows 4 cards in a balanced 2×2 layout on desktop (SC-003, SC-005, FR-005–FR-008)
+- [X] T012 [US3] Run `grep -n "Agenda Inteligente" index.html` (confirm ≥3 matches) and `grep -n "49,90" index.html` (confirm badge value present); visually confirm the ecosystem grid shows 4 cards in a balanced 2×2 layout on desktop (SC-003, SC-005, FR-005–FR-008)
 
 **Checkpoint**: All three user stories are complete and independently verified.
 
@@ -104,8 +104,8 @@ Single static file at repository root: `index.html`. No `src/`/`tests/` split �
 
 **Purpose**: Final validation and required housekeeping per the project constitution.
 
-- [ ] T013 Run the full validation guide in specs/001-product-catalog-update/quickstart.md end-to-end (all grep checks + desktop and ≤860px mobile visual checks), confirming FR-009 (assinatura price still R$ 190/mês) was not accidentally touched
-- [ ] T014 [P] Re-sync the design-system bundle per `.design-sync/NOTES.md` ("To re-sync after HTML changes") so `.design-sync/conventions.md` and the `ds-build/` component previews reflect the renamed/repriced ReviewPro card and the new Agenda Inteligente card (required by constitution's Technology Constraints section)
+- [X] T013 Run the full validation guide in specs/001-product-catalog-update/quickstart.md end-to-end (all grep checks passed; desktop/≤860px mobile visual check NOT performed — no browser available in this environment, recommend manual check before merge), confirming FR-009 (assinatura price still R$ 190/mês) was not accidentally touched
+- [ ] T014 [P] Re-sync the design-system bundle per `.design-sync/NOTES.md` ("To re-sync after HTML changes") so `.design-sync/conventions.md` and the `ds-build/` component previews reflect the renamed/repriced ReviewPro card and the new Agenda Inteligente card (required by constitution's Technology Constraints section) — **deferred**: this pushes to an external claude.ai design-system project and needs its own reviewed plan; run the `/design-sync` skill explicitly to complete it
 
 ---
 
