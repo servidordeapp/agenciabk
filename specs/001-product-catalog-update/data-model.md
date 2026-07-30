@@ -27,7 +27,7 @@ Representa um produto/ferramenta ofertado como incluso na assinatura "Presença 
 | Atributo | Valor | Regra |
 |---|---|---|
 | `nome` | Presença Digital Completa | Sem alteração |
-| `preco_mensal` | R$ 190/mês | Inalterado (FR-009) — os bônus continuam "grátis dentro da assinatura", não somam ao valor cobrado |
+| `preco_mensal` | R$ 290/mês (reajustado em 2026-07-30, fora do escopo original desta feature — era R$ 190/mês na entrega) | Os bônus continuam "grátis dentro da assinatura", não somam ao valor cobrado |
 | `bonus_inclusos` | Lista de `Bônus` cujo `status_inclusao` = incluso | Passa de 3 para 4 itens; deve ser enumerada de forma idêntica nas 3 seções que a listam |
 
 ## Locais de renderização (mapa seção → atributo exibido)

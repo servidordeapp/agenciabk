@@ -76,14 +76,14 @@ Como visitante que atende clientes com hora marcada (ex.: prestador de serviço,
 - **FR-006**: O site MUST exibir o valor de referência do "Agenda Inteligente" como "R$ 49,90/mês".
 - **FR-007**: O site MUST indicar que "Agenda Inteligente" está incluso na assinatura "Presença Digital Completa", seguindo o mesmo padrão de indicação ("incluso"/"grátis dentro da assinatura") usado para os demais bônus (ReviewPro, App AgregaLink).
 - **FR-008**: O site MUST listar "Agenda Inteligente" em todos os pontos do site onde os itens inclusos na assinatura "Presença Digital Completa" são enumerados (seção de ecossistema, comparativo de valor, bloco final de preço), de forma consistente com os demais itens inclusos.
-- **FR-009**: O site MUST manter o preço da assinatura "Presença Digital Completa" (R$ 190/mês) inalterado, já que a solicitação trata apenas do nome/preço de referência do ReviewPro e da inclusão do Agenda Inteligente como bônus — não pede reajuste do valor da assinatura em si.
+- **FR-009**: O site MUST manter o preço da assinatura "Presença Digital Completa" (R$ 290/mês, reajustado após esta feature — ver nota de amendment abaixo) inalterado por esta feature, já que a solicitação original tratava apenas do nome/preço de referência do ReviewPro e da inclusão do Agenda Inteligente como bônus — não pedia reajuste do valor da assinatura em si.
 
 ### Key Entities
 
 - **ReviewPro**: Ferramenta de blindagem de reputação (antes chamada "Review Catcher"). Atributos: nome exibido, descrição/proposta de valor, preço de referência (R$ 89,90/mês), status de inclusão na assinatura (incluso/grátis).
 - **Agenda Inteligente**: Novo sistema de agendamento de horários para profissionais atenderem seus clientes. Atributos: nome exibido, descrição, preço de referência (R$ 49,90/mês), status de inclusão na assinatura (incluso/grátis).
 - **App AgregaLink**: Bônus existente (página de links), usado como referência de padrão visual/estrutural para o novo item Agenda Inteligente. Não sofre alteração de nome ou preço nesta feature.
-- **Assinatura Presença Digital Completa**: Plano principal que agrega os bônus (ReviewPro, App AgregaLink, Agenda Inteligente) e demais serviços (site, hospedagem, e-mail corporativo, manutenção). Preço permanece R$ 190/mês.
+- **Assinatura Presença Digital Completa**: Plano principal que agrega os bônus (ReviewPro, App AgregaLink, Agenda Inteligente) e demais serviços (site, hospedagem, e-mail corporativo, manutenção). Preço R$ 290/mês (reajustado após a entrega desta feature — ver Amendments).
 
 ## Success Criteria *(mandatory)*
 
@@ -98,7 +98,11 @@ Como visitante que atende clientes com hora marcada (ex.: prestador de serviço,
 ## Assumptions
 
 - O escopo desta feature é limitado ao conteúdo do site (textos, nomes, preços de referência exibidos); não envolve construção de nenhum sistema de agendamento real nem alteração de integrações/back-end — "Agenda Inteligente" é tratado aqui como um item de catálogo/vitrine, assim como os demais bônus já listados no site.
-- O preço da assinatura "Presença Digital Completa" (R$ 190/mês) não muda com esta feature, pois o pedido não solicitou reajuste do plano principal — apenas do valor de referência do ReviewPro e a inclusão do Agenda Inteligente como bônus.
+- O preço da assinatura "Presença Digital Completa" não muda com esta feature, pois o pedido não solicitou reajuste do plano principal — apenas do valor de referência do ReviewPro e a inclusão do Agenda Inteligente como bônus. (O preço foi reajustado separadamente logo após a entrega, de R$ 190/mês para R$ 290/mês — ver Amendments.)
 - O total ilustrativo do comparativo "Agência tradicional" ("R$ 6.900+ no primeiro ano") pode permanecer como número arredondado/ilustrativo (indicado pelo "+"), não sendo obrigatório recalcular centavo a centavo após a repactuação do ReviewPro ou a adição do Agenda Inteligente.
 - O card de "Agenda Inteligente" seguirá o mesmo padrão visual (badge de valor, título, duas linhas de descrição) já usado pelos cards de ReviewPro e App AgregaLink, para manter consistência de apresentação.
 - Nenhuma outra área do site (fora das seções de ecossistema de bônus, comparativo de valor e bloco final de preço) faz referência ao nome ou preço do ReviewPro; caso alguma seja encontrada durante a implementação, deve seguir a mesma regra do FR-001/FR-003.
+
+## Amendments
+
+- **2026-07-30**: Preço da assinatura "Presença Digital Completa" reajustado de R$ 190/mês para **R$ 290/mês**, fora do escopo original desta feature (FR-009/Assumptions acima descreviam o comportamento correto *no momento da entrega*, quando o valor ainda era R$ 190/mês). Atualizado em `index.html` nos dois pontos onde o preço aparece (bloco comparativo e bloco final de preço). O total ilustrativo "R$ 6.900+ no primeiro ano" (coluna "Agência tradicional") não foi recalculado — permanece como referência arredondada, sem relação direta com o novo valor da assinatura.

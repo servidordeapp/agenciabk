@@ -59,7 +59,7 @@ grep -n "49,90" index.html
    - Confirme que a coluna "Presença Digital Completa" lista ReviewPro e Agenda Inteligente como itens inclusos (`✓`).
 4. Role até o bloco final "Assinatura Presença Digital Completa" (preço):
    - Confirme que a lista de itens inclusos cita ReviewPro e Agenda Inteligente.
-   - Confirme que o preço da assinatura continua "R$ 190/mês" (FR-009 — não deve ter mudado).
+   - Confirme que o preço da assinatura é "R$ 290/mês" (reajustado em 2026-07-30, fora do escopo original desta feature — ver Amendments em spec.md).
 5. Redimensione a janela para ≤860px de largura (ou use as ferramentas de dispositivo móvel do navegador):
    - Confirme que a grade de 4 bônus colapsa para 1 coluna (sem cards cortados ou sobrepostos).
 

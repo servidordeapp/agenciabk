@@ -24,7 +24,7 @@ Atualizar o conteúdo estático de `index.html` (site one-page da Agência BK) e
 
 **Performance Goals**: N/A — feature não introduz assets, scripts ou requisições novas; deve preservar o tempo de carregamento atual.
 
-**Constraints**: Não alterar o preço da assinatura principal (R$ 190/mês); não introduzir build step, framework ou dependência nova; manter o padrão visual (cores, tipografia, espaçamento, formato de card) já definido no arquivo para não destoar do restante da página.
+**Constraints**: Não alterar o preço da assinatura principal (R$ 190/mês na entrega original desta feature; reajustado em 2026-07-30 para R$ 290/mês fora do escopo desta feature); não introduzir build step, framework ou dependência nova; manter o padrão visual (cores, tipografia, espaçamento, formato de card) já definido no arquivo para não destoar do restante da página.
 
 **Scale/Scope**: Um único arquivo (`index.html`, 382 linhas). Edições concentradas em ~4 seções: hero/destaque (se aplicável), ecossistema de bônus (linhas ~168-206), comparativo de valor (linhas ~209-264) e bloco final de preço (linhas ~266-284).
 
